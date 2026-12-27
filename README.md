@@ -1,4 +1,4 @@
-﻿# PID Self-Balancing Robot
+# PID Self-Balancing Robot
 
 Two-wheel self-balancing robot on ESP32 with an MPU-6050 IMU and L298N motor driver.
 
@@ -6,7 +6,13 @@ Firmware fuses accelerometer + gyro with a complementary filter, then runs a liv
 
 ## Status
 
-Built and coded end-to-end. Not balancing reliably yet — gearbox motors add backlash/latency, and the two drive motors are mismatched enough that left/right compensation alone is not enough. Next step is swapping to matched direct-drive (or better-matched) motors and retuning.
+I assembled and wired the robot and troubleshot its hardware. AI generated the ESP32 firmware. The robot does not balance reliably. I observed gearbox play and unequal motor response. The contribution of each issue has not been isolated.
+
+## Control loop
+
+The complementary filter combines an integrated gyro rate with the accelerometer angle. The controller takes the setpoint minus estimated pitch, accumulates the error over time and estimates its slope. The integral accumulator is limited to ±50 and the motor command to ±255. The controller also applies motor-specific scaling.
+
+A useful next test would log pitch and PWM at a fixed starting tilt while varying one gain at a time. No stable gain set has been demonstrated.
 
 ## Hardware
 
@@ -29,6 +35,6 @@ Built and coded end-to-end. Not balancing reliably yet — gearbox motors add ba
 2. Flash, open Serial Monitor at `115200`.
 3. Tune with commands like `p15`, `i0.4`, `d2.5`, `s-2.0`.
 
-## Author
+## Hardware and troubleshooting
 
 Aniket Thakur — [github.com/AniketT0008](https://github.com/AniketT0008)
