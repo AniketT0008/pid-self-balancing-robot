@@ -6,7 +6,7 @@ Firmware fuses accelerometer + gyro with a complementary filter, then runs a liv
 
 ## Status
 
-I assembled and wired the robot and troubleshot its hardware. AI generated the ESP32 firmware. The robot does not balance reliably. I observed gearbox play and unequal motor response. The contribution of each issue has not been isolated.
+I assembled and wired the robot and troubleshot its hardware. The robot does not balance reliably. I observed gearbox play and unequal motor response. The contribution of each issue has not been isolated.
 
 ## Control loop
 
